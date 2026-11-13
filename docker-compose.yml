@@ -1,0 +1,29 @@
+# Services Amara needs while developing. Start them with:  docker compose up -d
+#   db    PostgreSQL 16 with PostGIS, on localhost:5432 (user, password and database: amara)
+#   mail  Mailpit: catches every email the API sends; read them at http://localhost:8025
+#         (set MAIL_TRANSPORT=smtp and SMTP_URL=smtp://localhost:1025 in apps/api/.env)
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_USER: amara
+      POSTGRES_PASSWORD: amara
+      POSTGRES_DB: amara
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U amara -d amara']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+volumes:
+  db-data:

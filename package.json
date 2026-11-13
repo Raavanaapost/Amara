@@ -1,0 +1,26 @@
+{
+  "name": "amara",
+  "private": true,
+  "description": "Amara: a memorial and Tamil heritage archive. Remembered every year, kept for a hundred.",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "postinstall": "pnpm --filter @amara/thithi build",
+    "dev": "pnpm --parallel --filter @amara/api --filter @amara/web dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --parallel --filter @amara/api --filter @amara/web start",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "pnpm --filter @amara/api db:migrate",
+    "db:seed": "pnpm --filter @amara/api db:seed",
+    "smoke": "pnpm --filter @amara/api smoke"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}

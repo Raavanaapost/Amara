@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+apps/api/storage/
+apps/web/public/vendor/
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+.turbo/
+playwright-report/
+test-results/
+next-env.d.ts
+
+# Netlify: the package made by deploy/netlify/package.mjs, and the CLI's files
+.netlify-site/
+.netlify/

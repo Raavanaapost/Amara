@@ -1,0 +1,18 @@
+# Amara on Netlify, made by deploy/netlify/package.mjs (see deploy/netlify/README.md).
+# The website is Next.js, the API is the amara-api function, the data is in
+# Netlify Database (netlify/database/migrations) and photos are in Netlify Blobs.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_BASE_PATH = "__BASE_PATH__"
+  NEXT_PUBLIC_SITE_URL = "__APP_URL__"
+  NEXT_PUBLIC_NOINDEX = "__NOINDEX__"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Pinned so that a build here and on Netlify use the same Next.js adapter.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

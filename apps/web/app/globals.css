@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #faf6ef;
+  --color-parchment: #f4ede1;
+  --color-sandal: #e9dcc6;
+  --color-sandal-deep: #d6c3a3;
+  --color-ink: #2b2420;
+  --color-ink-soft: #5c5048;
+  --color-ink-faint: #74675c;
+  --color-maroon: #7a1f2b;
+  --color-maroon-deep: #5e1520;
+  --color-marigold: #e0912f;
+  --color-flame: #f4b545;
+  --color-gold: #b8862b;
+  --color-leaf: #3f6b3a;
+
+  --font-serif: 'Fraunces Variable', 'Noto Serif Tamil Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Noto Serif Tamil Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: 'Noto Serif Tamil Variable', 'Fraunces Variable', serif;
+
+  --animate-flicker: flicker 2.8s ease-in-out infinite;
+  @keyframes flicker {
+    0%,
+    100% {
+      transform: scaleY(1) rotate(-1deg);
+      opacity: 1;
+    }
+    30% {
+      transform: scaleY(1.06) rotate(1.5deg);
+      opacity: 0.93;
+    }
+    60% {
+      transform: scaleY(0.96) rotate(-0.5deg);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :lang(ta) {
+    font-family: var(--font-tamil);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-maroon);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-marigold) 35%, transparent);
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .btn-primary {
+    @apply btn bg-maroon text-ivory hover:bg-maroon-deep;
+  }
+  .btn-secondary {
+    @apply btn border border-sandal-deep bg-white/70 text-ink hover:border-maroon hover:text-maroon;
+  }
+  .btn-quiet {
+    @apply btn px-3 text-ink-soft hover:text-maroon;
+  }
+  .card {
+    @apply rounded-2xl border border-sandal bg-white/75 shadow-[0_1px_2px_rgba(43,36,32,0.05)];
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.14em] text-gold uppercase;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .hint {
+    @apply mt-1 text-xs text-ink-faint;
+  }
+  .input {
+    @apply w-full rounded-xl border border-sandal-deep bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-faint/70 focus:border-maroon focus:ring-2 focus:ring-maroon/15 focus:outline-none;
+  }
+  .error-text {
+    @apply mt-1 text-sm text-maroon;
+  }
+  .rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-sandal-deep to-transparent;
+  }
+  .story p + p {
+    @apply mt-4;
+  }
+}
+
+/* Map markers are DOM elements drawn by MapLibre. */
+.map-count {
+  @apply flex items-center justify-center rounded-full border-2 border-white bg-maroon font-semibold text-ivory shadow-md transition-transform;
+  font-family: var(--font-sans);
+}
+.map-count:hover {
+  transform: scale(1.08);
+}
+.maplibregl-popup-content {
+  @apply rounded-xl border border-sandal bg-white px-3 py-2 text-sm text-ink shadow-lg;
+  font-family: var(--font-sans);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
