@@ -92,6 +92,10 @@
   .card {
     @apply rounded-2xl border border-sandal bg-white/75 shadow-[0_1px_2px_rgba(43,36,32,0.05)];
   }
+  /* Menus that open over the page: solid, so the page does not show through. */
+  .menu-panel {
+    @apply z-50 rounded-2xl border border-sandal bg-white shadow-lg;
+  }
   .eyebrow {
     @apply text-xs font-semibold tracking-[0.14em] text-gold uppercase;
   }
