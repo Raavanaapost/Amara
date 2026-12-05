@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Lamp } from './Lamp';
 import { HeaderUser } from './HeaderUser';
+import { MobileMenu, type NavItem } from './MobileMenu';
 
-const NAV = [
+const NAV: NavItem[] = [
   { href: '/search', label: 'Find someone' },
   { href: '/thithi', label: 'Thithi calculator' },
   { href: '/pooja', label: 'Poojas' },
@@ -26,23 +27,7 @@ export function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <HeaderUser />
-          <details className="relative md:hidden">
-            <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full hover:bg-parchment" aria-label="Menu">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </summary>
-            <nav aria-label="Main" className="card absolute right-0 mt-2 flex w-56 flex-col p-2">
-              {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm hover:bg-parchment">
-                  {item.label}
-                </Link>
-              ))}
-              <Link href="/memorials/new" className="rounded-lg px-3 py-2 text-sm font-medium text-maroon hover:bg-parchment">
-                Create a memorial
-              </Link>
-            </nav>
-          </details>
+          <MobileMenu items={NAV} />
         </div>
       </div>
     </header>
